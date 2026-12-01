@@ -1,6 +1,6 @@
 // Los precios "cash" son en EFECTIVO (lo que pasó el cliente).
 // El precio de lista que se muestra = cash + 10%. En la ficha se aclara
-// "Efectivo −10%" mostrando el valor cash. Editá solo los "cash".
+// "Lista de precio" y "Efectivo" (ambos visibles). Editá solo los "cash".
 
 export type Variant = {
   label?: string; // ej "Chica" / "Grande". Omitir si es único.
@@ -26,23 +26,31 @@ export const products: Product[] = [
     description: "Mesa auxiliar de hierro con terminación artesanal. Pieza única. Medida: 60 x 60 cm.",
     category: "Muebles",
     images: ["/products/mesita/1.jpeg", "/products/mesita/2.jpeg"],
-    variants: [{ cash: 74000 }],
+    variants: [{ cash: 78500 }],
     featured: true,
   },
   {
-    id: "fanales-casita",
-    name: "Fanales de Casita",
-    description: "Fanales con forma de casita en hierro. Luz cálida y decorativa. Alturas: chica 15 cm, grande 25 cm.",
-    category: "Iluminación",
-    images: [
-      "/products/fanales-casita/1.jpeg",
-      "/products/fanales-casita/2.jpeg",
-    ],
+    id: "tutor-casita",
+    name: "Tutor + Casita Decorativa",
+    description: "Tutor de hierro con gancho y casita decorativa colgante. Para jardín o macetas.",
+    category: "Jardín",
+    images: ["/products/tutor-casita/1.jpeg"],
     variants: [
-      { label: "Chica", cash: 28000 },
-      { label: "Grande", cash: 33000 },
+      { label: "Chica", cash: 30500 },
+      { label: "Grande", cash: 43500 },
     ],
     featured: true,
+  },
+  {
+    id: "tutor-pajarito-casita",
+    name: "Tutor con Pajarito + Casita Decorativa",
+    description: "Tutor de hierro con pajarito en la rama y casita decorativa colgante. Para jardín o macetas.",
+    category: "Jardín",
+    images: ["/products/tutor-pajarito-casita/1.jpeg"],
+    variants: [
+      { label: "Chica", cash: 33500 },
+      { label: "Grande", cash: 45500 },
+    ],
   },
   {
     id: "fanales-x3",
@@ -54,7 +62,7 @@ export const products: Product[] = [
       "/products/fanales-x3/2.jpeg",
       "/products/fanales-x3/3.jpeg",
     ],
-    variants: [{ cash: 80000 }],
+    variants: [{ cash: 82500 }],
   },
   {
     id: "porta-vela",
@@ -67,7 +75,7 @@ export const products: Product[] = [
       "/products/porta-vela/3.jpeg",
       "/products/porta-vela/4.jpeg",
     ],
-    variants: [{ cash: 14000 }],
+    variants: [{ cash: 15500 }],
     featured: true,
   },
   {
@@ -80,7 +88,7 @@ export const products: Product[] = [
       "/products/caracol-porta-espiral/2.jpeg",
       "/products/caracol-porta-espiral/3.jpeg",
     ],
-    variants: [{ cash: 12000 }],
+    variants: [{ cash: 13500 }],
   },
   {
     id: "conejo-macetero",
@@ -91,10 +99,7 @@ export const products: Product[] = [
       "/products/conejo-macetero/1.jpeg",
       "/products/conejo-macetero/2.jpeg",
     ],
-    variants: [
-      { label: "Chico", cash: 15000 },
-      { label: "Grande", cash: 35600 },
-    ],
+    variants: [{ label: "Mediano", cash: 23500 }],
   },
   {
     id: "mariposa-decorativa",
@@ -116,6 +121,31 @@ export const products: Product[] = [
     variants: [],
   },
   {
+    id: "espejo-calado-negro",
+    name: "Espejo Grande Calado en Negro",
+    description: "Espejo redondo con marco de hierro calado, terminación negra. Pieza artesanal.",
+    category: "Deco",
+    images: ["/products/espejo-calado-negro/1.jpeg"],
+    variants: [{ cash: 42500 }],
+  },
+  {
+    id: "espejo-calado-oxido",
+    name: "Espejo Calado en Óxido",
+    description: "Espejo redondo con marco de hierro calado, terminación óxido. Pieza artesanal. Fotos: grande, mediano y chico.",
+    category: "Deco",
+    images: [
+      "/products/espejo-calado-oxido/1.jpeg",
+      "/products/espejo-calado-oxido/2.jpeg",
+      "/products/espejo-calado-oxido/3.jpeg",
+    ],
+    variants: [
+      { label: "Grande", cash: 44500 },
+      { label: "Mediano", cash: 39500 },
+      { label: "Chico", cash: 32500 },
+      { label: "Set completo (x3)", cash: 100000 },
+    ],
+  },
+  {
     id: "porta-corchos",
     name: "Porta Corchos",
     description: "Porta corchos de hierro. Guarda y decora con tus corchos.",
@@ -125,7 +155,7 @@ export const products: Product[] = [
       "/products/porta-corchos/1.jpeg",
       "/products/porta-corchos/2.jpeg",
     ],
-    variants: [{ cash: 80000 }],
+    variants: [{ cash: 85500 }],
   },
   {
     id: "porta-manguera",
@@ -141,8 +171,8 @@ export const products: Product[] = [
       "/products/porta-manguera/6.jpeg",
     ],
     variants: [
-      { label: "Común", cash: 48000 },
-      { label: "Óxido", cash: 52000 },
+      { label: "Común", cash: 56500 },
+      { label: "Óxido", cash: 58500 },
     ],
   },
   {
@@ -151,7 +181,7 @@ export const products: Product[] = [
     description: "Porta rollo de cocina en hierro. Diseño artesanal.",
     category: "Cocina",
     images: ["/products/porta-rollo/1.jpeg", "/products/porta-rollo/2.jpeg"],
-    variants: [{ cash: 13000 }],
+    variants: [{ cash: 20000 }],
   },
   {
     id: "tutores-frase",
@@ -163,7 +193,7 @@ export const products: Product[] = [
       "/products/tutores-frase/2.jpeg",
       "/products/tutores-frase/3.jpeg",
     ],
-    variants: [{ cash: 19500 }],
+    variants: [{ cash: 22500 }],
   },
   {
     id: "tutores-mariposa",
@@ -185,7 +215,7 @@ export const products: Product[] = [
       "/products/tutores-hongos/1.jpeg",
       "/products/tutores-hongos/2.jpeg",
     ],
-    variants: [{ cash: 15400 }],
+    variants: [{ cash: 20000 }],
   },
   {
     id: "tutores-medianos",
@@ -196,7 +226,7 @@ export const products: Product[] = [
       "/products/tutores-medianos/1.jpeg",
       "/products/tutores-medianos/2.jpeg",
     ],
-    variants: [{ cash: 7000 }],
+    variants: [{ cash: 9000 }],
   },
   {
     id: "porta-rollo-mandala",
@@ -204,7 +234,7 @@ export const products: Product[] = [
     description: "Porta rollo / servilletero de hierro con diseño mandala.",
     category: "Cocina",
     images: ["/products/porta-rollo-mandala/1.jpeg"],
-    variants: [{ cash: 13000 }],
+    variants: [{ cash: 19000 }],
   },
 ];
 

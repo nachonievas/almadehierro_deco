@@ -5,6 +5,7 @@ import Image from "next/image";
 import { site, waLink } from "@/config/site";
 import { listPrice, formatARS, type Product } from "@/data/products";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { GiftIcon } from "./Navidad";
 
 export function ProductCard({ product }: { product: Product }) {
   const [active, setActive] = useState(0);
@@ -37,10 +38,15 @@ export function ProductCard({ product }: { product: Product }) {
         .join(", ")
     : "a consultar";
 
-  const msg = `Hola ${site.name}! Me interesa "${product.name}" (${priceSummary}). ¿Me pasás más info?`;
+  const msg = site.navidad
+    ? `Hola ${site.name}! Quiero "${product.name}" para regalar en Navidad (${priceSummary}). ¿Está disponible?`
+    : `Hola ${site.name}! Me interesa "${product.name}" (${priceSummary}). ¿Me pasás más info?`;
 
   return (
-    <article className="group flex flex-col bg-ceniza border border-arena transition-colors hover:border-oxido">
+    <article
+      id={`p-${product.id}`}
+      className="group flex scroll-mt-28 flex-col bg-ceniza border border-arena transition-colors hover:border-oxido target:border-rojo target:ring-2 target:ring-rojo/40"
+    >
       <div className="relative aspect-[4/5] overflow-hidden bg-arena">
         {images.length ? (
           <div
@@ -68,6 +74,13 @@ export function ProductCard({ product }: { product: Product }) {
         <span className="pointer-events-none absolute left-0 top-4 bg-hierro px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-ceniza">
           {product.category}
         </span>
+
+        {site.navidad && product.featured && (
+          <span className="pointer-events-none absolute right-0 top-4 inline-flex items-center gap-1.5 bg-rojo px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ceniza">
+            <GiftIcon className="h-3.5 w-3.5" />
+            Ideal para regalar
+          </span>
+        )}
 
         {multi && (
           <>
@@ -116,24 +129,27 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="pt-1">
           {hasPrice ? (
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               {product.variants.map((v, i) => (
-                <div key={i} className="flex flex-col gap-0.5">
-                  <div className="flex items-baseline gap-2">
-                    {v.label && (
-                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-grafito">
-                        {v.label}
-                      </span>
-                    )}
-                    <span className="ml-auto inline-flex items-center gap-1.5 bg-cobre/15 px-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-oxido-profundo">
-                      Efectivo −10%
+                <div key={i} className="flex flex-col gap-1">
+                  {v.label && (
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-hierro">
+                      {v.label}
                     </span>
-                  </div>
-                  <div className="flex items-baseline justify-end gap-2.5">
-                    <span className="font-body text-sm text-grafito/70 line-through decoration-grafito/40">
+                  )}
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-grafito">
+                      Lista de precio
+                    </span>
+                    <span className="font-serif text-2xl italic leading-none text-hierro">
                       {formatARS(listPrice(v.cash))}
                     </span>
-                    <span className="font-serif text-4xl italic leading-none text-oxido">
+                  </div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-oxido-profundo">
+                      Efectivo
+                    </span>
+                    <span className="font-serif text-2xl italic leading-none text-oxido">
                       {formatARS(v.cash)}
                     </span>
                   </div>
@@ -151,8 +167,8 @@ export function ProductCard({ product }: { product: Product }) {
           rel="noopener noreferrer"
           className="mt-2 inline-flex items-center justify-center gap-2 bg-oxido px-4 py-2.5 text-sm font-semibold text-ceniza transition-colors hover:bg-oxido-profundo"
         >
-          <WhatsAppIcon className="h-4 w-4" />
-          Consultar por WhatsApp
+          {site.navidad ? <GiftIcon className="h-4 w-4" /> : <WhatsAppIcon className="h-4 w-4" />}
+          {site.navidad ? "Lo quiero para regalar" : "Consultar por WhatsApp"}
         </a>
       </div>
     </article>

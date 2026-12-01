@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { products, categories } from "@/data/products";
 import { ProductCard } from "./ProductCard";
+import { site } from "@/config/site";
 
 export function Catalog() {
   const [active, setActive] = useState("Todos");
@@ -16,7 +17,7 @@ export function Catalog() {
     <section id="catalogo" className="mx-auto w-full max-w-6xl px-6 py-20">
       <div className="mb-10 flex flex-col gap-4">
         <span className="text-xs font-semibold uppercase tracking-[0.18em] text-oxido">
-          Catálogo
+          {site.navidad ? "Catálogo · Todo listo para regalar" : "Catálogo"}
         </span>
         <h2 className="display text-5xl font-extrabold text-hierro md:text-6xl">
           Piezas forjadas con alma

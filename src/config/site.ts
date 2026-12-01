@@ -11,6 +11,8 @@ export const site = {
   instagram: "https://instagram.com/almadehierrodeco",
   email: "contacto@almadehierrodeco.com",
   location: "Córdoba, Argentina",
+  // Decoración navideña (franja, esferas y nieve). Poné false para sacarla.
+  navidad: true,
 } as const;
 
 export function waLink(message: string) {

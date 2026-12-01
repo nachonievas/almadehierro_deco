@@ -1,6 +1,14 @@
 import { site, waLink } from "@/config/site";
 import Image from "next/image";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { HatWord } from "./Navidad";
+
+const NAV = [
+  { href: "#regalos", label: "Regalos", navidadOnly: true, tilt: -14 },
+  { href: "#catalogo", label: "Catálogo", tilt: -20 },
+  { href: "#taller", label: "Taller", tilt: -10 },
+  { href: "#contacto", label: "Contacto", tilt: -18 },
+];
 
 export function Header() {
   return (
@@ -16,16 +24,16 @@ export function Header() {
             className="h-16 w-auto md:h-20"
           />
         </a>
-        <nav className="hidden items-center gap-8 text-sm font-semibold uppercase tracking-[0.12em] md:flex">
-          <a href="#catalogo" className="text-hierro hover:text-oxido">
-            Catálogo
-          </a>
-          <a href="#taller" className="text-hierro hover:text-oxido">
-            Taller
-          </a>
-          <a href="#contacto" className="text-hierro hover:text-oxido">
-            Contacto
-          </a>
+        <nav className="hidden items-center gap-9 pt-2 text-sm font-semibold uppercase tracking-[0.12em] md:flex">
+          {NAV.filter((n) => site.navidad || !n.navidadOnly).map((n) => (
+            <a
+              key={n.href}
+              href={n.href}
+              className={`group hover:text-oxido ${n.navidadOnly ? "text-rojo" : "text-hierro"}`}
+            >
+              {site.navidad ? <HatWord tilt={n.tilt}>{n.label}</HatWord> : n.label}
+            </a>
+          ))}
         </nav>
         <a
           href={waLink(`Hola ${site.name}! Quería hacer una consulta.`)}
