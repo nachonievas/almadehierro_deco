@@ -65,6 +65,23 @@ export const products: Product[] = [
     variants: [{ cash: 82500 }],
   },
   {
+    id: "plafon-calado",
+    name: "Plafón de Hierro Decorativo Calado",
+    description: "Plafón de pared en hierro calado. Proyecta un juego de luces y sombras sobre la pared y el techo. Medidas: grande 80 cm, mediano 60 cm.",
+    category: "Iluminación",
+    images: [
+      "/products/plafon-calado/1.jpeg",
+      "/products/plafon-calado/2.jpeg",
+      "/products/plafon-calado/3.jpeg",
+    ],
+    variants: [
+      { label: "Grande 80 cm", cash: 150000 },
+      { label: "Mediano 60 cm", cash: 110000 },
+      { label: "Chico", cash: 70000 },
+    ],
+    featured: true,
+  },
+  {
     id: "porta-vela",
     name: "Porta Vela",
     description: "Portavela de hierro forjado. Terminación artesanal.",
