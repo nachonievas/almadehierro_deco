@@ -12,7 +12,8 @@ export function ProductCard({ product }: { product: Product }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const images = product.images.filter(Boolean);
   const multi = images.length > 1;
-  const hasPrice = product.variants.length > 0;
+  const sinStock = !!product.sinStock;
+  const hasPrice = product.variants.length > 0 && !sinStock;
 
   function scrollTo(i: number) {
     const track = trackRef.current;
@@ -38,7 +39,9 @@ export function ProductCard({ product }: { product: Product }) {
         .join(", ")
     : "a consultar";
 
-  const msg = site.navidad
+  const msg = sinStock
+    ? `Hola ${site.name}! Vi que "${product.name}" está sin stock. ¿Cuándo vuelve a estar disponible?`
+    : site.navidad
     ? `Hola ${site.name}! Quiero "${product.name}" para regalar en Navidad (${priceSummary}). ¿Está disponible?`
     : `Hola ${site.name}! Me interesa "${product.name}" (${priceSummary}). ¿Me pasás más info?`;
 
@@ -61,7 +64,7 @@ export function ProductCard({ product }: { product: Product }) {
                   alt={`${product.name} — foto ${i + 1}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
+                  className={`object-cover ${sinStock ? "opacity-60 grayscale" : ""}`}
                   draggable={false}
                 />
               </div>
@@ -75,7 +78,13 @@ export function ProductCard({ product }: { product: Product }) {
           {product.category}
         </span>
 
-        {site.navidad && product.featured && (
+        {sinStock && (
+          <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-6 border-2 border-hierro bg-ceniza/90 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.2em] text-hierro">
+            Sin stock
+          </span>
+        )}
+
+        {site.navidad && product.featured && !sinStock && (
           <span className="pointer-events-none absolute right-0 top-4 inline-flex items-center gap-1.5 bg-rojo px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ceniza">
             <GiftIcon className="h-3.5 w-3.5" />
             Ideal para regalar
@@ -156,6 +165,11 @@ export function ProductCard({ product }: { product: Product }) {
                 </div>
               ))}
             </div>
+          ) : sinStock ? (
+            <div className="flex flex-col gap-1">
+              <span className="font-serif text-2xl italic text-grafito">Sin stock</span>
+              <span className="text-xs text-grafito">Consultanos cuándo vuelve a estar disponible.</span>
+            </div>
           ) : (
             <span className="font-serif text-2xl italic text-oxido">Consultar</span>
           )}
@@ -165,10 +179,18 @@ export function ProductCard({ product }: { product: Product }) {
           href={waLink(msg)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex items-center justify-center gap-2 bg-oxido px-4 py-2.5 text-sm font-semibold text-ceniza transition-colors hover:bg-oxido-profundo"
+          className={`mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold transition-colors ${
+            sinStock
+              ? "border border-grafito/40 text-grafito hover:border-oxido hover:text-oxido"
+              : "bg-oxido text-ceniza hover:bg-oxido-profundo"
+          }`}
         >
-          {site.navidad ? <GiftIcon className="h-4 w-4" /> : <WhatsAppIcon className="h-4 w-4" />}
-          {site.navidad ? "Lo quiero para regalar" : "Consultar por WhatsApp"}
+          {site.navidad && !sinStock ? <GiftIcon className="h-4 w-4" /> : <WhatsAppIcon className="h-4 w-4" />}
+          {sinStock
+            ? "Consultar disponibilidad"
+            : site.navidad
+              ? "Lo quiero para regalar"
+              : "Consultar por WhatsApp"}
         </a>
       </div>
     </article>

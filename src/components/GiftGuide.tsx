@@ -33,7 +33,7 @@ const RANGES = [
   },
 ];
 
-const priced = products.filter((p) => p.variants.length > 0);
+const priced = products.filter((p) => p.variants.length > 0 && !p.sinStock);
 
 export function GiftGuide() {
   return (

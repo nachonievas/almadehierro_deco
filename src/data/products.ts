@@ -15,20 +15,12 @@ export type Product = {
   images: string[]; // primera = portada
   variants: Variant[]; // vacío = "Consultar"
   featured?: boolean;
+  sinStock?: boolean; // true = se muestra "Sin stock" y no se ofrece para comprar
 };
 
 export const RECARGO = 0.1; // 10% de lista sobre efectivo
 
 export const products: Product[] = [
-  {
-    id: "mesita",
-    name: "Mesita",
-    description: "Mesa auxiliar de hierro con terminación artesanal. Pieza única. Medida: 60 x 60 cm.",
-    category: "Muebles",
-    images: ["/products/mesita/1.jpeg", "/products/mesita/2.jpeg"],
-    variants: [{ cash: 78500 }],
-    featured: true,
-  },
   {
     id: "tutor-casita",
     name: "Tutor + Casita Decorativa",
@@ -252,6 +244,15 @@ export const products: Product[] = [
     category: "Cocina",
     images: ["/products/porta-rollo-mandala/1.jpeg"],
     variants: [{ cash: 19000 }],
+  },
+  {
+    id: "mesita",
+    name: "Mesita",
+    description: "Mesa auxiliar de hierro con terminación artesanal. Pieza única. Medida: 60 x 60 cm.",
+    category: "Muebles",
+    images: ["/products/mesita/1.jpeg", "/products/mesita/2.jpeg"],
+    variants: [{ cash: 78500 }],
+    sinStock: true,
   },
 ];
 
