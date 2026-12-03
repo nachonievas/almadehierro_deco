@@ -163,3 +163,11 @@ revoke execute on function cancel_order(bigint) from public, anon, authenticated
 insert into storage.buckets (id, name, public)
 values ('productos', 'productos', true)
 on conflict (id) do nothing;
+
+-- ---------- Permisos para el servidor ----------
+-- Algunos proyectos nuevos de Supabase no dan permisos automáticos sobre tablas nuevas.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on function create_order(jsonb) to service_role;
+grant execute on function cancel_order(bigint) to service_role;
