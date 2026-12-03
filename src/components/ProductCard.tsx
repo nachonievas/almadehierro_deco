@@ -3,17 +3,42 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { site, waLink } from "@/config/site";
-import { listPrice, formatARS, type Product } from "@/data/products";
+import { listPrice, formatARS } from "@/lib/pricing";
+import { inStock, productAvailable, type CatalogProduct } from "@/lib/types";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { GiftIcon } from "./Navidad";
+import { useCart } from "./cart/CartProvider";
+import { CartIcon } from "./cart/CartButton";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product }: { product: CatalogProduct }) {
   const [active, setActive] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const images = product.images.filter(Boolean);
   const multi = images.length > 1;
-  const sinStock = !!product.sinStock;
+  const sinStock = product.variants.length > 0 && !productAvailable(product);
   const hasPrice = product.variants.length > 0 && !sinStock;
+  const multiVariant = product.variants.length > 1;
+  const [selected, setSelected] = useState(() =>
+    Math.max(0, product.variants.findIndex(inStock))
+  );
+  const variant = product.variants[selected];
+  const { add, items } = useCart();
+  const inCart = variant ? items.find((i) => i.variantId === variant.id)?.qty ?? 0 : 0;
+  const remaining = variant?.stock == null ? null : variant.stock - inCart;
+  const canAdd = !!variant && inStock(variant) && (remaining === null || remaining > 0);
+
+  function addToCart() {
+    if (!variant || !canAdd) return;
+    add({
+      variantId: variant.id,
+      productId: product.id,
+      name: product.name,
+      label: variant.label,
+      cash: variant.cash,
+      image: images[0] ?? null,
+      max: variant.stock,
+    });
+  }
 
   function scrollTo(i: number) {
     const track = trackRef.current;
@@ -139,31 +164,53 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="pt-1">
           {hasPrice ? (
             <div className="flex flex-col gap-3">
-              {product.variants.map((v, i) => (
-                <div key={i} className="flex flex-col gap-1">
-                  {v.label && (
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-hierro">
-                      {v.label}
-                    </span>
-                  )}
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-grafito">
-                      Lista de precio
-                    </span>
-                    <span className="font-serif text-2xl italic leading-none text-hierro">
-                      {formatARS(listPrice(v.cash))}
-                    </span>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-oxido-profundo">
-                      Efectivo
-                    </span>
-                    <span className="font-serif text-2xl italic leading-none text-oxido">
-                      {formatARS(v.cash)}
-                    </span>
-                  </div>
-                </div>
-              ))}
+              {product.variants.map((v, i) => {
+                const agotada = !inStock(v);
+                const isSel = multiVariant && i === selected;
+                return (
+                  <button
+                    type="button"
+                    key={v.id}
+                    disabled={!multiVariant || agotada}
+                    onClick={() => setSelected(i)}
+                    aria-pressed={multiVariant ? isSel : undefined}
+                    className={`flex flex-col gap-1 text-left ${
+                      multiVariant ? "border px-3 py-2 transition-colors" : ""
+                    } ${
+                      isSel ? "border-oxido bg-crema" : multiVariant ? "border-arena hover:border-cobre" : ""
+                    } ${agotada ? "opacity-50" : ""} disabled:cursor-default`}
+                  >
+                    {(v.label || agotada) && (
+                      <span className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-hierro">
+                        {v.label}
+                        {agotada ? (
+                          <span className="text-rojo">Sin stock</span>
+                        ) : v.stock !== null && v.stock <= 3 ? (
+                          <span className="normal-case tracking-normal text-rojo">
+                            {v.stock === 1 ? "¡Última unidad!" : `¡Últimas ${v.stock}!`}
+                          </span>
+                        ) : null}
+                      </span>
+                    )}
+                    <div className="flex w-full items-baseline justify-between gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-grafito">
+                        Lista de precio
+                      </span>
+                      <span className="font-serif text-2xl italic leading-none text-hierro">
+                        {formatARS(listPrice(v.cash))}
+                      </span>
+                    </div>
+                    <div className="flex w-full items-baseline justify-between gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-oxido-profundo">
+                        Efectivo
+                      </span>
+                      <span className="font-serif text-2xl italic leading-none text-oxido">
+                        {formatARS(v.cash)}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           ) : sinStock ? (
             <div className="flex flex-col gap-1">
@@ -175,23 +222,44 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
 
-        <a
-          href={waLink(msg)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold transition-colors ${
-            sinStock
-              ? "border border-grafito/40 text-grafito hover:border-oxido hover:text-oxido"
-              : "bg-oxido text-ceniza hover:bg-oxido-profundo"
-          }`}
-        >
-          {site.navidad && !sinStock ? <GiftIcon className="h-4 w-4" /> : <WhatsAppIcon className="h-4 w-4" />}
-          {sinStock
-            ? "Consultar disponibilidad"
-            : site.navidad
-              ? "Lo quiero para regalar"
-              : "Consultar por WhatsApp"}
-        </a>
+        {hasPrice ? (
+          <div className="mt-2 flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={addToCart}
+              disabled={!canAdd}
+              className="inline-flex items-center justify-center gap-2 bg-oxido px-4 py-2.5 text-sm font-semibold text-ceniza transition-colors hover:bg-oxido-profundo disabled:cursor-not-allowed disabled:bg-grafito/40"
+            >
+              <CartIcon className="h-4 w-4" />
+              {canAdd
+                ? `Agregar al carrito${multiVariant && variant?.label ? ` · ${variant.label}` : ""}`
+                : "Ya tenés todo el stock en el carrito"}
+            </button>
+            <a
+              href={waLink(msg)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 py-1 text-xs font-semibold text-grafito underline-offset-4 hover:text-oxido hover:underline"
+            >
+              {site.navidad ? <GiftIcon className="h-3.5 w-3.5" /> : <WhatsAppIcon className="h-3.5 w-3.5" />}
+              {site.navidad ? "Consultar para regalar" : "Consultar por WhatsApp"}
+            </a>
+          </div>
+        ) : (
+          <a
+            href={waLink(msg)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold transition-colors ${
+              sinStock
+                ? "border border-grafito/40 text-grafito hover:border-oxido hover:text-oxido"
+                : "bg-oxido text-ceniza hover:bg-oxido-profundo"
+            }`}
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            {sinStock ? "Consultar disponibilidad" : "Consultar por WhatsApp"}
+          </a>
+        )}
       </div>
     </article>
   );

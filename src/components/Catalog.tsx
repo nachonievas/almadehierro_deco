@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { products, categories } from "@/data/products";
+import type { CatalogProduct } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
 import { site } from "@/config/site";
 
-export function Catalog() {
+export function Catalog({ products }: { products: CatalogProduct[] }) {
   const [active, setActive] = useState("Todos");
+  const categories = ["Todos", ...Array.from(new Set(products.map((p) => p.category)))];
 
   const visible =
     active === "Todos"

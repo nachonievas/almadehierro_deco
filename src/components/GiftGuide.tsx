@@ -1,13 +1,15 @@
 import Image from "next/image";
 import { site, waLink } from "@/config/site";
-import { products, listPrice, formatARS, type Product } from "@/data/products";
+import { listPrice, formatARS } from "@/lib/pricing";
+import { inStock, productAvailable, type CatalogProduct } from "@/lib/types";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { Garland, GiftIcon, SantaHat, Star } from "./Navidad";
 
 // Guía de regalos navideña: agrupa el catálogo por rango de precio
 // (tomando el precio en efectivo más bajo de cada pieza).
 
-const minCash = (p: Product) => Math.min(...p.variants.map((v) => v.cash));
+const minCash = (p: CatalogProduct) =>
+  Math.min(...p.variants.filter(inStock).map((v) => v.cash));
 
 const RANGES = [
   {
@@ -33,9 +35,8 @@ const RANGES = [
   },
 ];
 
-const priced = products.filter((p) => p.variants.length > 0 && !p.sinStock);
-
-export function GiftGuide() {
+export function GiftGuide({ products }: { products: CatalogProduct[] }) {
+  const priced = products.filter(productAvailable);
   return (
     <section id="regalos" className="relative scroll-mt-24 overflow-hidden bg-pino text-ceniza">
       <Garland className="opacity-90" />

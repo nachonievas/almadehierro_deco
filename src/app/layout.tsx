@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Big_Shoulders, Instrument_Serif, Archivo } from "next/font/google";
 import { site } from "@/config/site";
 import "./globals.css";
+import { CartProvider } from "@/components/cart/CartProvider";
+import { CartDrawer } from "@/components/cart/CartDrawer";
 
 const bigShoulders = Big_Shoulders({
   variable: "--font-display",
@@ -38,7 +40,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${bigShoulders.variable} ${instrumentSerif.variable} ${archivo.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <CartProvider>
+          {children}
+          <CartDrawer />
+        </CartProvider>
+      </body>
     </html>
   );
 }

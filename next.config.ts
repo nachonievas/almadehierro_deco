@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   experimental: {
     agentUpgrade: "security",
+    // Fotos del panel: se achican en el navegador, pero dejamos margen.
+    serverActions: { bodySizeLimit: "5mb" },
+  },
+  images: {
+    // Fotos subidas desde /admin (Supabase Storage)
+    remotePatterns: [new URL("https://*.supabase.co/storage/v1/object/public/**")],
   },
   turbopack: {
     rules: {

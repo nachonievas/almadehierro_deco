@@ -7,16 +7,18 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { ChristmasBanner } from "@/components/ChristmasBanner";
 import { GiftGuide } from "@/components/GiftGuide";
 import { site } from "@/config/site";
+import { getCatalog } from "@/lib/catalog";
 
-export default function Home() {
+export default async function Home() {
+  const products = await getCatalog();
   return (
     <>
       {site.navidad && <ChristmasBanner />}
       <Header />
       <main className="flex-1">
         <Hero />
-        {site.navidad && <GiftGuide />}
-        <Catalog />
+        {site.navidad && <GiftGuide products={products} />}
+        <Catalog products={products} />
         <Taller />
       </main>
       <Footer />
